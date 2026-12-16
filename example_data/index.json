@@ -1,0 +1,341 @@
+{
+ "format": "mouse-reach-3d-viewer/2",
+ "created": "example data (tools/make_example_data.py)",
+ "session": "example",
+ "side_lag": 0,
+ "keypoint_label": "made-up keypoints (example data)",
+ "frame_pairing": {
+  "rule": "example data: side video frame = front video frame + 2"
+ },
+ "timestamps": {
+  "zero": "lift",
+  "units": "s"
+ },
+ "reconstruction": {
+  "mode": "triangulated",
+  "label": "3D \u00b7 made-up cameras (example data)",
+  "method": "DLT triangulation of the front and side 2D points",
+  "cameras": {
+   "front": {
+    "P": [
+     [
+      700.0,
+      0.0,
+      160.0,
+      0.0
+     ],
+     [
+      0.0,
+      700.0,
+      120.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      1.0,
+      0.0
+     ]
+    ]
+   },
+   "side": {
+    "P": [
+     [
+      -160.0,
+      0.0,
+      700.0,
+      -46500.0
+     ],
+     [
+      -120.0,
+      700.0,
+      0.0,
+      10800.0
+     ],
+     [
+      -1.0,
+      0.0,
+      0.0,
+      90.0
+     ]
+    ]
+   }
+  },
+  "lik_thresh": null,
+  "max_reproj_px": 10.0,
+  "code_meaning": {
+   "0": "valid",
+   "4": "views disagree: reprojection error > 10 px (3D drawn anyway)",
+   "5": "no 3D: a 2D point is missing in one camera"
+  }
+ },
+ "viewer_frame": {
+  "units": "mm",
+  "origin_name": "water spout",
+  "origin_lab": [
+   0.0,
+   -4.0,
+   80.0
+  ],
+  "flip": [
+   1.0,
+   -1.0,
+   -1.0
+  ],
+  "axes": {
+   "X": "right in the front image",
+   "Y": "up in the front image",
+   "Z": "toward the front camera"
+  },
+  "lab_frame": "front camera frame: +X image right, +Y image down, +Z away from the front camera"
+ },
+ "image": {
+  "width": 320,
+  "height": 240
+ },
+ "keypoints": {
+  "front": [
+   "finger1",
+   "finger2",
+   "tip1",
+   "tip2",
+   "nose",
+   "mouth",
+   "spout"
+  ],
+  "side": [
+   "wrist",
+   "knuckle1",
+   "knuckle2",
+   "knuckle3",
+   "finger1",
+   "finger2",
+   "finger3",
+   "tip1",
+   "tip2",
+   "tip3",
+   "nose",
+   "mouth",
+   "spout"
+  ]
+ },
+ "links2d": {
+  "front": [
+   [
+    "finger1",
+    "tip1"
+   ],
+   [
+    "finger2",
+    "tip2"
+   ],
+   [
+    "finger1",
+    "finger2"
+   ]
+  ],
+  "side": [
+   [
+    "wrist",
+    "knuckle1"
+   ],
+   [
+    "wrist",
+    "knuckle2"
+   ],
+   [
+    "wrist",
+    "knuckle3"
+   ],
+   [
+    "knuckle1",
+    "finger1"
+   ],
+   [
+    "finger1",
+    "tip1"
+   ],
+   [
+    "knuckle2",
+    "finger2"
+   ],
+   [
+    "finger2",
+    "tip2"
+   ],
+   [
+    "knuckle3",
+    "finger3"
+   ],
+   [
+    "finger3",
+    "tip3"
+   ]
+  ]
+ },
+ "palm2d": {
+  "side": [
+   "wrist",
+   "knuckle1",
+   "knuckle2",
+   "knuckle3"
+  ]
+ },
+ "points3d": [
+  {
+   "name": "finger1",
+   "front": "finger1",
+   "side": "finger1",
+   "kind": "paw"
+  },
+  {
+   "name": "finger2",
+   "front": "finger2",
+   "side": "finger2",
+   "kind": "paw"
+  },
+  {
+   "name": "tip1",
+   "front": "tip1",
+   "side": "tip1",
+   "kind": "paw"
+  },
+  {
+   "name": "tip2",
+   "front": "tip2",
+   "side": "tip2",
+   "kind": "paw"
+  },
+  {
+   "name": "mouth",
+   "front": "mouth",
+   "side": "mouth",
+   "kind": "landmark"
+  },
+  {
+   "name": "spout",
+   "front": "spout",
+   "side": "spout",
+   "kind": "landmark"
+  }
+ ],
+ "links3d": [
+  [
+   "finger1",
+   "tip1"
+  ],
+  [
+   "finger2",
+   "tip2"
+  ],
+  [
+   "finger1",
+   "finger2"
+  ]
+ ],
+ "paw_reference": "finger1",
+ "scene": {
+  "mouth": "mouth",
+  "spout": "spout",
+  "labels3d": {
+   "mouth": "Mouth",
+   "spout": "Water spout"
+  },
+  "labels2d": {
+   "nose": "nose",
+   "mouth": "mouth",
+   "spout": "water spout"
+  }
+ },
+ "bounds3d": {
+  "paw": [
+   [
+    -2.483,
+    -10.033,
+    -16.065
+   ],
+   [
+    3.576,
+    -0.436,
+    2.888
+   ]
+  ]
+ },
+ "trials": [
+  {
+   "trial_id": 1,
+   "key": "demo-t001",
+   "session": "example",
+   "pos_group": 1,
+   "split": "train",
+   "n_frames": 50,
+   "has_3d": true,
+   "n_valid_3d": 50,
+   "reason_3d": null,
+   "bounds3d": [
+    [
+     -2.067,
+     -9.547,
+     -15.031
+    ],
+    [
+     3.168,
+     -0.725,
+     2.53
+    ]
+   ],
+   "has_video": true,
+   "file": "trials/demo-t001.json"
+  },
+  {
+   "trial_id": 2,
+   "key": "demo-t002",
+   "session": "example",
+   "pos_group": 2,
+   "split": "test",
+   "n_frames": 44,
+   "has_3d": true,
+   "n_valid_3d": 44,
+   "reason_3d": null,
+   "bounds3d": [
+    [
+     -1.396,
+     -8.859,
+     -13.577
+    ],
+    [
+     2.386,
+     -1.161,
+     2.888
+    ]
+   ],
+   "has_video": false,
+   "file": "trials/demo-t002.json"
+  },
+  {
+   "trial_id": 3,
+   "key": "demo-t003",
+   "session": "example",
+   "pos_group": 1,
+   "split": "test",
+   "n_frames": 47,
+   "has_3d": true,
+   "n_valid_3d": 47,
+   "reason_3d": null,
+   "bounds3d": [
+    [
+     -2.483,
+     -10.033,
+     -16.065
+    ],
+    [
+     3.576,
+     -0.436,
+     2.158
+    ]
+   ],
+   "has_video": false,
+   "file": "trials/demo-t003.json"
+  }
+ ]
+}

@@ -1,0 +1,8 @@
+{
+  "name": "mouse-reach-3d-viewer",
+  "private": true,
+  "type": "module",
+  "description": "Static viewer (no build, no dependencies); this file only lets node run tests/*.test.js.",
+  "engines": { "node": ">=18" },
+  "scripts": { "test": "node --test tests/*.test.js" }
+}

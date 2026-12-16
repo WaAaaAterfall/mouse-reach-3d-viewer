@@ -1,0 +1,12 @@
+# zips made by tools/package.py
+dist/
+*.zip
+# a data folder linked or copied next to the viewer for local use: real data stays out of the repository
+viewer/data
+data/
+# Python / node / editors
+__pycache__/
+*.pyc
+node_modules/
+.DS_Store
+.vscode/

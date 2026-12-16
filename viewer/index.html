@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mouse reach in 3D</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="topbar">
+<header class="toolbar">
+  <h1>Mouse reach in 3D</h1>
+  <div class="picker" id="picker">
+    <label for="trial-input">Trial</label>
+    <div class="combo">
+      <input id="trial-input" type="text" role="combobox" aria-autocomplete="list" aria-expanded="false"
+             aria-controls="trial-list" autocomplete="off" spellcheck="false" placeholder="Search trial, split, pos group…">
+      <ul id="trial-list" role="listbox" hidden></ul>
+    </div>
+  </div>
+  <div class="transport" role="group" aria-label="Playback">
+    <button id="step-back" type="button" title="Previous frame (Left arrow)" aria-label="Previous frame">
+      <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 4h2v12H5zM16 4v12L8 10z"/></svg></button>
+    <button id="play" type="button" class="primary" title="Play / pause (Space)" aria-label="Play">
+      <svg id="icon-play" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 4l10 6-10 6z"/></svg>
+      <svg id="icon-pause" viewBox="0 0 20 20" aria-hidden="true" hidden><path d="M5 4h3.5v12H5zM11.5 4H15v12h-3.5z"/></svg></button>
+    <button id="step-fwd" type="button" title="Next frame (Right arrow)" aria-label="Next frame">
+      <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M13 4h2v12h-2zM4 4v12l8-6z"/></svg></button>
+    <label class="speed">Speed
+      <select id="speed">
+        <option value="0.025">0.025×</option><option value="0.05">0.05×</option><option value="0.1" selected>0.1×</option>
+        <option value="0.25">0.25×</option><option value="0.5">0.5×</option><option value="1">1× (real time)</option>
+      </select></label>
+    <label class="speed" title="The hand point whose paths are drawn in 3D and in both videos">Path keypoint
+      <select id="track"><option>—</option></select></label>
+  </div>
+  <output id="time-readout" class="readout" aria-live="off"></output>
+</header>
+<!-- model sample controls and the time axis sit right above the 3D view and the cameras and stay in view while scrolling -->
+<div class="samplebar" role="group" aria-label="Model samples">
+  <span class="samplebar-title">Model samples <span class="sub">model intervention, not data</span></span>
+  <label><span id="option-label">Latent</span> <select id="option" disabled><option>—</option></select></label>
+  <label title="What is changed in the coral samples (from the data folder's generated/index.json)"><span id="change-label">Change</span> <select id="change" disabled><option>—</option></select></label>
+  <label>Show <select id="show-mode" disabled><option>—</option></select></label>
+  <label>Pair <select id="pair" disabled><option>—</option></select></label>
+  <fieldset class="animate"><legend>Hands in 3D</legend>
+    <label><input type="checkbox" id="hand-observed" checked><span class="sw observed"></span>Observed</label>
+    <label><input type="checkbox" id="hand-baseline" checked disabled><span class="sw baseline"></span><span id="hand-baseline-text">Baseline</span></label>
+    <label><input type="checkbox" id="hand-changed" checked disabled><span class="sw changed"></span><span id="hand-changed-text">Changed</span></label>
+  </fieldset>
+</div>
+<section class="timeline" aria-label="Timeline">
+  <canvas id="timeline" tabindex="0" role="slider" aria-label="Frame: drag to scrub" aria-valuemin="0"></canvas>
+</section>
+</div>
+
+<main class="layout">
+  <section class="view3d" aria-label="3D view">
+    <div class="panel-head">
+      <h2>3D paw</h2>
+      <span id="recon-label" class="sub"></span>
+    </div>
+    <div class="stage">
+      <canvas id="view3d" aria-label="3D view of the paw: drag to rotate, scroll to zoom, double-click to reset"></canvas>
+      <div class="legend overlay" role="group" aria-label="Show in 3D">
+        <label><input type="checkbox" id="show-observed" checked><span class="sw line observed"></span>Observed</label>
+        <label><input type="checkbox" id="show-baseline" checked disabled><span class="sw line baseline"></span><span id="show-baseline-text">Baseline</span></label>
+        <label><input type="checkbox" id="show-changed" checked disabled><span class="sw line changed"></span><span id="show-changed-text">Changed</span></label>
+        <label><input type="checkbox" id="show-cloud" checked disabled><span class="sw cloud"></span><span id="show-cloud-text">All samples</span></label>
+        <label><input type="checkbox" id="show-head" checked><span class="sw head"></span>Mouse &amp; tube (schematic)</label>
+      </div>
+      <div id="msg3d" class="stage-msg" hidden></div>
+      <div class="stage-tools">
+        <span class="hint">Drag to rotate · scroll to zoom</span>
+        <button id="follow-hand" type="button" aria-pressed="false" title="Zoom in on the hand and keep it centred while it moves">Follow hand</button>
+        <button id="fit-trial" type="button" title="Zoom to this trial's paw, keep the angle">Fit trial</button>
+        <button id="reset-view" type="button" class="round" title="Reset view: default angle, this trial's reach (or double-click the view)" aria-label="Reset view">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4a8 8 0 1 0 7.75 10h-2.1A6 6 0 1 1 12 6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35A7.96 7.96 0 0 0 12 4z"/></svg>
+        </button>
+      </div>
+    </div>
+    <p class="note note3d" id="note3d"></p>
+    <output id="readout3d" class="readout block"></output>
+  </section>
+
+  <aside class="views2d">
+    <section class="panel" aria-label="Front view">
+      <div class="panel-head"><h2>Front view</h2><span id="front-sub" class="sub"></span></div>
+      <canvas id="front" class="cam"></canvas>
+    </section>
+    <section class="panel" aria-label="Side view">
+      <div class="panel-head"><h2>Side view</h2><span id="side-sub" class="sub"></span></div>
+      <canvas id="side" class="cam"></canvas>
+    </section>
+    <div class="legend small">
+      <label><input type="checkbox" id="show-reproj" checked><span class="sw reproj"></span>Shown hands' 3D points projected back (×)</label>
+      <label><input type="checkbox" id="show-palm" checked><span class="sw palm"></span>Palm (side view)</label>
+      <label><input type="checkbox" id="full-frame"><span class="sw none"></span>Full frame</label>
+      <span class="key"><span class="sw dot-filled"></span>hand point seen by both cameras</span>
+      <span class="key"><span class="sw dot-hollow"></span>this camera only</span>
+      <span class="note" id="keypoint-note"></span>
+    </div>
+  </aside>
+
+
+  <section class="compare" aria-label="About the model samples">
+    <div class="panel-head"><h2>About the model samples</h2></div>
+    <p id="compare-note" class="note"></p>
+  </section>
+</main>
+<p id="status" class="status" role="status"></p>
+<script type="module" src="app.js"></script>
+</body>
+</html>
