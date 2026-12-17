@@ -1,6 +1,6 @@
 # Mouse reach in 3D
 
-A browser viewer for a mouse reaching movement filmed by two cameras (front and side). For each trial it shows, on one
+A browser viewer for a mouse reaching movement filmed by two cameras (front and side) to save my eyes. For each trial it shows, on one
 clock:
 
 - the hand in 3D (palm and digits), its path, a schematic mouse head and water spout, a floor grid; rotate and zoom
